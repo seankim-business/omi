@@ -184,7 +184,8 @@ int main(void)
         // Non-critical, continue boot
     } else {
         LOG_INF("Haptic driver initialized");
-        play_haptic_milli(100);
+        // Power on: one long pulse (power off is two short ones: button.c turnoff_all), so the two can be told apart by touch
+        play_haptic_milli(400);
     }
 #endif
 
