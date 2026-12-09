@@ -486,8 +486,11 @@ void turnoff_all()
     is_off = true;
 
 #ifdef CONFIG_OMI_ENABLE_HAPTIC
+    // Power off: two short pulses (100 ms, 150 ms apart), finished before the power goes down; power on is one long pulse
     play_haptic_milli(100);
-    k_msleep(300);
+    k_msleep(250);
+    play_haptic_milli(100);
+    k_msleep(150);
     haptic_off();
 #endif
 
